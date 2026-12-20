@@ -83,6 +83,8 @@
   .grid4 button.ans-ok{border-color:#bfe3c9;background:var(--ok-soft);color:var(--ok);font-weight:700}
   .grid4 button.ans-no{border-color:#f3c9c9;background:var(--bad-soft);color:var(--bad);font-weight:700}
   .grid4 button.cur{outline:2px solid var(--accent)}
+  .grid4 button.txt{border-style:dashed;font-size:11px}
+  .grid4 button.txt.ans-ok,.grid4 button.txt.ans-no{border-style:solid}
 </style>
 </head>
 <body>
@@ -102,7 +104,7 @@
 
 <div class="mask" id="aboutMask"><div class="modal">
   <h2>عن التطبيق</h2>
-  <p>أسئلة العملي من ملفي المراجعة (dental biomaterials I revision + الجزء التاني). كل صورة عليها سؤال، وكل سؤال منه خمس صيغ مختلفة، وإجاباتك محفوظة على جهازك.</p>
+  <p>أسئلة العملي من ملفي المراجعة (dental biomaterials I revision + الجزء التاني): ٥٣ صورة من السلايدات، وتعريفات scientific terms، وحالات مرضية، وأسئلة give reason وenumerate. كل سؤال منه خمس صيغ مختلفة، وإجاباتك محفوظة على جهازك.</p>
   <p style="font-size:13px">الصور مقطوعة من سلايدات المحاضرة، والتفسير تحت كل سؤال بالعربي مع المصطلحات بالإنجليزي.</p>
   <button class="btn primary" id="aboutOk">تمام</button>
 </div></div>
@@ -112,6 +114,7 @@
 (function(){
   var DATA = window.DATA, KEY = 'bio-practical-v1';
   var items = DATA.items;
+  var IMGCOUNT = items.filter(function(x){ return !!x.img; }).length;
   // flatten
   var QS = [];
   items.forEach(function(it, ii){
@@ -169,7 +172,7 @@
       '<button class="iconbtn" id="aboutBtn">عن التطبيق</button></header>' +
       '<div class="card">' +
         '<h1>مراجعة العملي</h1>' +
-        '<p class="sub">' + items.length + ' صورة من الملفين، وكل صورة عليها ٥ أسئلة بصيغ مختلفة = ' + QS.length + ' سؤال.</p>' +
+        '<p class="sub">' + IMGCOUNT + ' صورة من الملفين، ومعاها أسئلة على التعريفات والحالات المرضية وgive reason، وكل سؤال منه ٥ صيغ مختلفة = ' + QS.length + ' سؤال.</p>' +
         '<div class="stats">' +
           '<div class="stat"><b>' + s.done + '</b><span>جاوبت</span></div>' +
           '<div class="stat"><b style="color:var(--ok)">' + s.ok + '</b><span>صح</span></div>' +
@@ -195,8 +198,9 @@
       var answered = qs.filter(function(a){ return a !== undefined && a !== null; });
       var anyWrong = qs.some(function(a, qi){ return a !== undefined && a !== null && a !== it.a; });
       var b = document.createElement('button');
-      b.textContent = (i+1);
-      if (answered.length === it.qs.length) b.className = anyWrong ? 'ans-no' : 'ans-ok';
+      b.textContent = it.img ? (i+1) : ('ن' + (i+1-IMGCOUNT));
+      if (!it.img) b.className = 'txt';
+      if (answered.length === it.qs.length) b.className += anyWrong ? ' ans-no' : ' ans-ok';
       b.onclick = function(){ startList(items[i].qs.map(function(_, qi){ return it.id + '#' + qi; }), 0); };
       g.appendChild(b);
     });
@@ -254,13 +258,14 @@
            '<div class="exp">' + esc(it.e) + '</div></div>';
     }
 
+    var tag = it.img ? ('صورة ' + (q.ii+1)) : 'سؤال نصي';
     app.innerHTML =
       '<header class="top"><div class="brand">مراجعة العملي<small>' + (st.mode === 'run' ? 'سؤال ' + (pos+1) + ' من ' + session.length : '') + '</small></div>' +
       '<button class="iconbtn" id="homeBtn">الرئيسية</button></header>' +
-      '<div class="qhead"><span class="pill">صورة ' + (it.ii+1) + ' — صيغة ' + (q.qi+1) + '/5</span>' +
+      '<div class="qhead"><span class="pill">' + tag + ' — صيغة ' + (q.qi+1) + '/5</span>' +
         '<span>' + s.ok + ' صح · ' + s.wrong + ' غلط</span></div>' +
       '<div class="card" style="padding:12px">' +
-        '<div class="figwrap"><img src="' + it.img + '" alt=""></div>' +
+        (it.img ? '<div class="figwrap"><img src="' + it.img + '" alt=""></div>' : '') +
         '<p class="qtext">' + esc(q.q) + '</p>' +
         '<div class="opts">' + optsHtml + '</div>' +
         fb +
