@@ -39,9 +39,9 @@
   .qhead .pill{background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:3px 10px;font-weight:700}
   .figwrap{background:#0c1116;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
   .figwrap img{width:100%;height:auto;display:block;max-height:52vh;object-fit:contain}
-  .qtext{font-size:17px;font-weight:600;margin:0 0 14px;line-height:1.5}
+  .qtext{font-size:17px;font-weight:600;margin:0 0 14px;line-height:1.5;direction:ltr;text-align:left}
   .opts{display:grid;gap:9px}
-  .opt{display:flex;gap:10px;align-items:flex-start;text-align:right;background:#fff;border:1.5px solid var(--line);
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;direction:ltr;background:#fff;border:1.5px solid var(--line);
        border-radius:13px;padding:12px 13px;font-size:15.5px;cursor:pointer;font-family:inherit;color:inherit;width:100%}
   .opt .k{flex:0 0 24px;height:24px;border-radius:50%;background:#eef2f6;color:var(--muted);
           font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
@@ -54,8 +54,8 @@
   .fb.show{display:block}
   .fb.ok{background:var(--ok-soft);border:1px solid #bfe3c9}
   .fb.no{background:var(--bad-soft);border:1px solid #f3c9c9}
-  .fb .ttl{font-weight:700;margin-bottom:6px}
-  .fb .exp{color:#22303c;font-size:14.5px}
+  .fb .ttl{font-weight:700;margin-bottom:6px;direction:rtl;text-align:right}
+  .fb .exp{color:#22303c;font-size:14.5px;direction:rtl;text-align:right}
   .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);
        padding:10px 14px;display:flex;gap:10px;backdrop-filter:blur(6px)}
   .nav .wrap2{max-width:760px;margin:0 auto;display:flex;gap:10px;width:100%}
@@ -109,7 +109,7 @@
   <button class="btn primary" id="aboutOk">تمام</button>
 </div></div>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script>
 (function(){
   var DATA = window.DATA, KEY = 'bio-practical-v1';
