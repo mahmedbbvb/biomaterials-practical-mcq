@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Dental Biomaterials I — Practical</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#ffffff; --ink:#101a24; --muted:#5b6b7a;
+    --accent:#0f766e; --accent-soft:#e6f4f2; --ok:#15803d; --ok-soft:#e8f6ec;
+    --bad:#b91c1c; --bad-soft:#fdeaea; --line:#e3e8ee; --gold:#b58a2b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 10px}
+  .brand{font-weight:700;font-size:17px}
+  .brand small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  .iconbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 11px;font-size:13px;color:var(--muted);cursor:pointer}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  h1{font-size:20px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:20px}
+  .stat span{font-size:12px;color:var(--muted)}
+  .bar{height:8px;background:#e8edf2;border-radius:99px;overflow:hidden;margin:12px 0 4px}
+  .bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;
+       cursor:pointer;margin-top:10px;font-family:inherit}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.gold{background:#fdf6e3;color:#6b4e12;border:1px solid #f0e2bd}
+  .row{display:flex;gap:10px}
+  .row .btn{margin-top:10px}
+  /* question */
+  .qhead{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .qhead .pill{background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:3px 10px;font-weight:700}
+  .figwrap{background:#0c1116;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .figwrap img{width:100%;height:auto;display:block;max-height:52vh;object-fit:contain}
+  .qtext{font-size:17px;font-weight:600;margin:0 0 14px;line-height:1.5}
+  .opts{display:grid;gap:9px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:right;background:#fff;border:1.5px solid var(--line);
+       border-radius:13px;padding:12px 13px;font-size:15.5px;cursor:pointer;font-family:inherit;color:inherit;width:100%}
+  .opt .k{flex:0 0 24px;height:24px;border-radius:50%;background:#eef2f6;color:var(--muted);
+          font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.correct .k{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default;opacity:1}
+  .fb{margin-top:14px;border-radius:13px;padding:13px;font-size:14.5px;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--ok-soft);border:1px solid #bfe3c9}
+  .fb.no{background:var(--bad-soft);border:1px solid #f3c9c9}
+  .fb .ttl{font-weight:700;margin-bottom:6px}
+  .fb .exp{color:#22303c;font-size:14.5px}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);
+       padding:10px 14px;display:flex;gap:10px;backdrop-filter:blur(6px)}
+  .nav .wrap2{max-width:760px;margin:0 auto;display:flex;gap:10px;width:100%}
+  .nav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px;
+              font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;color:var(--ink)}
+  .nav button.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .nav button:disabled{opacity:.45}
+  .list{display:grid;gap:9px}
+  .list a{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+          border-radius:13px;padding:12px;text-decoration:none;color:var(--ink);font-size:15px}
+  .list a .tag{font-size:12px;color:var(--muted)}
+  /* modal */
+  .mask{position:fixed;inset:0;background:rgba(8,15,22,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .mask.show{display:flex}
+  .modal{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:20px;text-align:center}
+  .modal h2{margin:0 0 8px;font-size:19px}
+  .modal p{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+  .warn{font-size:26px;line-height:1}
+  .tiny{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-start:4px}
+  .dot.ok{background:var(--ok)} .dot.no{background:var(--bad)}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:10px}
+  .grid4 button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 0;font-size:12px;
+                font-family:inherit;cursor:pointer;color:var(--muted);position:relative}
+  .grid4 button.ans-ok{border-color:#bfe3c9;background:var(--ok-soft);color:var(--ok);font-weight:700}
+  .grid4 button.ans-no{border-color:#f3c9c9;background:var(--bad-soft);color:var(--bad);font-weight:700}
+  .grid4 button.cur{outline:2px solid var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="nav" id="nav" style="display:none"><div class="wrap2">
+  <button id="prevBtn">السابق</button>
+  <button id="nextBtn" class="main">التالي</button>
+</div></div>
+
+<div class="mask" id="prayMask"><div class="modal">
+  <div class="warn">⚠️</div>
+  <h2>قبل ما تبدأ</h2>
+  <p>الباسورد بتاع التطبيق ده دعوة واحدة بس:<br>إن ربنا يوفقك وتقفل امتحان العملي بكرة يا محمد راضي.</p>
+  <p style="color:#101a24;font-weight:700;font-size:16px">صلي على النبي 🤍</p>
+  <button class="btn primary" id="prayOk">يلا نبدأ</button>
+</div></div>
+
+<div class="mask" id="aboutMask"><div class="modal">
+  <h2>عن التطبيق</h2>
+  <p>أسئلة العملي من ملفي المراجعة (dental biomaterials I revision + الجزء التاني). كل صورة عليها سؤال، وكل سؤال منه خمس صيغ مختلفة، وإجاباتك محفوظة على جهازك.</p>
+  <p style="font-size:13px">الصور مقطوعة من سلايدات المحاضرة، والتفسير تحت كل سؤال بالعربي مع المصطلحات بالإنجليزي.</p>
+  <button class="btn primary" id="aboutOk">تمام</button>
+</div></div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var DATA = window.DATA, KEY = 'bio-practical-v1';
+  var items = DATA.items;
+  // flatten
+  var QS = [];
+  items.forEach(function(it, ii){
+    it.qs.forEach(function(q, qi){
+      QS.push({id: it.id + '#' + qi, ii: ii, qi: qi, q: q, it: it});
+    });
+  });
+  var byId = {}; QS.forEach(function(q){ byId[q.id] = q; });
+
+  var st = load();
+  function load(){
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ans) return s; } catch(e){}
+    return {ans:{}, ord:{}, idx:0, seen:false, mode:'all'};
+  }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){} }
+
+  var session = [];        // list of question ids for the current run
+  var pos = 0;
+  var app = document.getElementById('app');
+  var nav = document.getElementById('nav');
+
+  function orderFor(id){
+    if (!st.ord[id]) {
+      var p = [0,1,2,3];
+      for (var i = p.length-1; i>0; i--){ var j = Math.floor(Math.random()*(i+1)); var t=p[i]; p[i]=p[j]; p[j]=t; }
+      st.ord[id] = p;
+    }
+    return st.ord[id];
+  }
+
+  function stats(){
+    var total = QS.length, done = 0, ok = 0, wrong = 0;
+    QS.forEach(function(q){
+      var a = st.ans[q.id];
+      if (a !== undefined && a !== null) { done++; if (a === q.it.a) ok++; else wrong++; }
+    });
+    return {total:total, done:done, ok:ok, wrong:wrong};
+  }
+  function wrongIds(){
+    return QS.filter(function(q){ var a = st.ans[q.id]; return a !== undefined && a !== null && a !== q.it.a; }).map(function(q){ return q.id; });
+  }
+
+  function shuffleSession(){
+    for (var k in st.ord) delete st.ord[k];
+  }
+
+  // ---------- HOME ----------
+  function home(){
+    nav.style.display = 'none';
+    var s = stats();
+    var pct = s.total ? Math.round(s.done*100/s.total) : 0;
+    var wrong = wrongIds().length;
+    app.innerHTML =
+      '<header class="top"><div class="brand">Dental Biomaterials I<small>العملي — مراجعة الصور</small></div>' +
+      '<button class="iconbtn" id="aboutBtn">عن التطبيق</button></header>' +
+      '<div class="card">' +
+        '<h1>مراجعة العملي</h1>' +
+        '<p class="sub">' + items.length + ' صورة من الملفين، وكل صورة عليها ٥ أسئلة بصيغ مختلفة = ' + QS.length + ' سؤال.</p>' +
+        '<div class="stats">' +
+          '<div class="stat"><b>' + s.done + '</b><span>جاوبت</span></div>' +
+          '<div class="stat"><b style="color:var(--ok)">' + s.ok + '</b><span>صح</span></div>' +
+          '<div class="stat"><b style="color:var(--bad)">' + s.wrong + '</b><span>غلط</span></div>' +
+        '</div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="sub" style="font-size:12.5px">خلصت ' + pct + '% من الأسئلة</div>' +
+      '</div>' +
+      '<button class="btn primary" id="startAll">' + (s.done ? 'كمّل من أول سؤال مش مجاوب' : 'ابدأ المراجعة') + '</button>' +
+      '<button class="btn ghost" id="startFresh">ابدأ من الأول (ترتيب جديد)</button>' +
+      '<button class="btn gold" id="startWrong">قسم تصحيح الأخطاء' + (wrong ? ' (' + wrong + ')' : ' (فاضي)') + '</button>' +
+      '<div class="card" style="margin-top:14px">' +
+        '<div style="font-weight:700;margin-bottom:8px">انتقال سريع</div>' +
+        '<div class="grid4" id="grid"></div>' +
+        '<p class="tiny">كل رقم = صورة من المراجعة. الأخضر اتجاوب صح، الأحمر فيه خطأ.</p>' +
+      '</div>' +
+      '<button class="btn ghost" id="clearBtn" style="color:var(--bad)">مسح كل البيانات</button>' +
+      '<p class="tiny">إجاباتك محفوظة على الجهاز، وتفضل موجودة لو قفلت الصفحة ورجعت.</p>';
+
+    var g = document.getElementById('grid');
+    items.forEach(function(it, i){
+      var qs = it.qs.map(function(_, qi){ return st.ans[it.id + '#' + qi]; });
+      var answered = qs.filter(function(a){ return a !== undefined && a !== null; });
+      var anyWrong = qs.some(function(a, qi){ return a !== undefined && a !== null && a !== it.a; });
+      var b = document.createElement('button');
+      b.textContent = (i+1);
+      if (answered.length === it.qs.length) b.className = anyWrong ? 'ans-no' : 'ans-ok';
+      b.onclick = function(){ startList(items[i].qs.map(function(_, qi){ return it.id + '#' + qi; }), 0); };
+      g.appendChild(b);
+    });
+
+    document.getElementById('startAll').onclick = function(){
+      var first = QS.findIndex(function(q){ var a = st.ans[q.id]; return a === undefined || a === null; });
+      startList(QS.map(function(q){ return q.id; }), first < 0 ? 0 : first);
+    };
+    document.getElementById('startFresh').onclick = function(){
+      shuffleSession(); save(); startList(QS.map(function(q){ return q.id; }), 0);
+    };
+    document.getElementById('startWrong').onclick = function(){
+      var w = wrongIds();
+      if (!w.length) { alert('مفيش أخطاء محفوظة. لو غلطت في سؤال هيتجمع هنا تلقائيًا.'); return; }
+      startList(w, 0);
+    };
+    document.getElementById('clearBtn').onclick = function(){
+      if (confirm('تمسح كل الإجابات والتقدم؟')) { st = {ans:{}, ord:{}, idx:0, seen:true, mode:'all'}; save(); home(); }
+    };
+    document.getElementById('aboutBtn').onclick = function(){ document.getElementById('aboutMask').classList.add('show'); };
+  }
+
+  // ---------- SESSION ----------
+  function startList(ids, start){
+    session = ids.slice(); pos = Math.max(0, Math.min(start, session.length-1));
+    st.mode = 'run'; save();
+    render();
+  }
+
+  function render(){
+    var q = byId[session[pos]];
+    if (!q) { home(); return; }
+    var it = q.it;
+    var ord = orderFor(q.id);
+    var chosen = st.ans[q.id];
+    var answered = chosen !== undefined && chosen !== null;
+    nav.style.display = 'block';
+    var s = stats();
+
+    var optsHtml = ord.map(function(oi, k){
+      var cls = 'opt';
+      if (answered){
+        if (oi === it.a) cls += ' correct';
+        else if (oi === chosen) cls += ' wrong';
+      }
+      return '<button class="' + cls + '" data-oi="' + oi + '"' + (answered ? ' disabled' : '') + '>' +
+             '<span class="k">' + 'ABCD'[k] + '</span><span>' + esc(it.o[oi]) + '</span></button>';
+    }).join('');
+
+    var fb = '';
+    if (answered){
+      var ok = chosen === it.a;
+      fb = '<div class="fb show ' + (ok ? 'ok' : 'no') + '">' +
+           '<div class="ttl">' + (ok ? 'صح ✓' : 'غلط ✗ — الصح: ' + esc(it.o[it.a])) + '</div>' +
+           '<div class="exp">' + esc(it.e) + '</div></div>';
+    }
+
+    app.innerHTML =
+      '<header class="top"><div class="brand">مراجعة العملي<small>' + (st.mode === 'run' ? 'سؤال ' + (pos+1) + ' من ' + session.length : '') + '</small></div>' +
+      '<button class="iconbtn" id="homeBtn">الرئيسية</button></header>' +
+      '<div class="qhead"><span class="pill">صورة ' + (it.ii+1) + ' — صيغة ' + (q.qi+1) + '/5</span>' +
+        '<span>' + s.ok + ' صح · ' + s.wrong + ' غلط</span></div>' +
+      '<div class="card" style="padding:12px">' +
+        '<div class="figwrap"><img src="' + it.img + '" alt=""></div>' +
+        '<p class="qtext">' + esc(q.q) + '</p>' +
+        '<div class="opts">' + optsHtml + '</div>' +
+        fb +
+      '</div>';
+
+    document.getElementById('homeBtn').onclick = function(){ st.idx = pos; save(); home(); };
+    var btns = app.querySelectorAll('.opt');
+    for (var i=0;i<btns.length;i++){
+      btns[i].onclick = function(){
+        var oi = parseInt(this.getAttribute('data-oi'), 10);
+        st.ans[q.id] = oi; save(); render();
+      };
+    }
+    var pv = document.getElementById('prevBtn'), nx = document.getElementById('nextBtn');
+    pv.disabled = pos === 0;
+    pv.onclick = function(){ if (pos>0){ pos--; render(); } };
+    nx.textContent = (pos === session.length-1) ? 'خلصت — الرئيسية' : 'التالي';
+    nx.onclick = function(){
+      if (pos === session.length-1){ st.mode='all'; save(); home(); }
+      else { pos++; render(); }
+    };
+  }
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  document.getElementById('prayOk').onclick = function(){ document.getElementById('prayMask').classList.remove('show'); st.seen = true; save(); };
+  document.getElementById('aboutOk').onclick = function(){ document.getElementById('aboutMask').classList.remove('show'); };
+
+  if (!st.seen) document.getElementById('prayMask').classList.add('show');
+  home();
+})();
+</script>
+</body>
+</html>
